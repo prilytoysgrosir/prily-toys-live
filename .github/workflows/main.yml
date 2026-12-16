@@ -1,11 +1,11 @@
-name: Build Prily Toys LIVE v6.7 APK
+name: Build Prily Toys LIVE v6.8 APK
 
 on:
   workflow_dispatch:
   push:
     paths:
-      - 'Prily_Toys_LIVE_v6.7_SOURCE*.zip'
-      - '.github/workflows/build-v67.yml'
+      - 'Prily_Toys_LIVE_v6.8_SOURCE*.zip'
+      - '.github/workflows/build-v68.yml'
 
 permissions:
   contents: read
@@ -37,9 +37,9 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          mapfile -t ZIPS < <(find . -maxdepth 1 -type f -name 'Prily_Toys_LIVE_v6.7_SOURCE*.zip' -print)
+          mapfile -t ZIPS < <(find . -maxdepth 1 -type f -name 'Prily_Toys_LIVE_v6.8_SOURCE*.zip' -print)
           test "${#ZIPS[@]}" -eq 1
-          DEST="$RUNNER_TEMP/prily-v67"
+          DEST="$RUNNER_TEMP/prily-v68"
           mkdir -p "$DEST"
           unzip -q "${ZIPS[0]}" -d "$DEST"
           SETTINGS="$(find "$DEST" -type f \( -name settings.gradle -o -name settings.gradle.kts \) -print -quit)"
@@ -62,7 +62,7 @@ jobs:
           echo "APK valid: $APK"
       - uses: actions/upload-artifact@v4
         with:
-          name: Prily-Toys-LIVE-v6.7-APK
+          name: Prily-Toys-LIVE-v6.8-APK
           path: ${{ env.PROJECT_DIR }}/app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
           retention-days: 14
